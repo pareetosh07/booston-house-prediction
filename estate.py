@@ -15,7 +15,7 @@ class MockPipeline:
 pipe = MockPipeline()
 
 
-# --- 2. Custom CSS for Faint, Attractive Theme ---
+# --- 2. Custom CSS ---
 st.markdown("""
     <style>
         .stApp {
@@ -53,7 +53,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# --- 3. App Header & Embedded URL Image ---
+# --- 3. App Header ---
 st.header("🏠 Boston House Price Prediction")
 
 img_url = "https://user-images.githubusercontent.com/49127037/138058027-a9d85497-8bbb-4385-b313-1b0dca7e3dbb.png"
@@ -67,7 +67,7 @@ st.image(
 st.write("")
 
 
-# --- 4. UI Layout Grid ---
+# --- 4. UI Layout ---
 col1, col2 = st.columns(2)
 
 with col1:
@@ -209,7 +209,6 @@ groq_api_key = st.text_input(
 
 # --- 7. Initialize Chat History ---
 if "chat_messages" not in st.session_state:
-
     st.session_state.chat_messages = []
 
 
@@ -217,7 +216,6 @@ if "chat_messages" not in st.session_state:
 for message in st.session_state.chat_messages:
 
     with st.chat_message(message["role"]):
-
         st.write(message["content"])
 
 
@@ -238,7 +236,6 @@ if user_question:
 
     else:
 
-        # Create Groq Client
         client = Groq(
             api_key=groq_api_key
         )
@@ -253,7 +250,6 @@ if user_question:
 
         # Display User Message
         with st.chat_message("user"):
-
             st.write(user_question)
 
 
@@ -302,7 +298,7 @@ if user_question:
         # Send Request to Groq
         response = client.chat.completions.create(
 
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
 
             messages=messages
 
